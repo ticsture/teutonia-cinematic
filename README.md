@@ -20,11 +20,17 @@ The website is designed for direct deployment to Vercel. No environment variable
 
 ## Media structure
 
-- `public/media/cinematic-master.*`: seek-optimized desktop master with frequent keyframes
-- `public/media/cinematic-mobile.*`: lower-resolution mobile master
+- `public/cinematic-sequence/desktop/`: 50 WebP atlases for laptops and desktops
+- `public/cinematic-sequence/mobile/`: 50 smaller WebP atlases for phones
+- `public/cinematic-sequence/poster-*.webp`: immediate and reduced-motion fallbacks
 - `public/media/edit*.png`: exact cinematic fallback frames
 - `public/media/haus-*.jpg`: authentic house photography
 - `source-media/`: preserved original master and individual source clips; excluded from Vercel uploads
 
-The scroll controller uses one coordinated 40-second master video and a continuous animation-frame loop. Production video files contain no audio tracks.
+The scroll controller uses all 200 exported frames from `../frats-exp`. Four frames are packed into each 2 × 2 atlas. The canvas blends neighbouring frames for continuous movement, preloads compressed atlases in the background, and keeps only five decoded atlases in memory. No HTML video seeking is used.
 
+To regenerate the production sequence after replacing the JPEG frames in `../frats-exp`, run:
+
+```bash
+npm run cinematic:generate
+```
