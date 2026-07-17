@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-SOURCE_DIR="${1:-source-media/frames}"
+SOURCE_DIR="${1:-public/cinematic-source-frames}"
 OUTPUT_DIR="public/cinematic-sequence"
 
 command -v ffmpeg >/dev/null 2>&1 || {
